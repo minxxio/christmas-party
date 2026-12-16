@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>멈지’s 크리스마스 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d3426;--deep:#082219;--ink:#fbf7ee;--soft:#c9dccf;--red:#e0283f;--gold:#f2c14e;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,6vw,46px)}
+section{padding:72px 20px}
+.w{max-width:1040px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+/* ==========================================================
+   ✏️ 여기만 고치면 돼요!  (따옴표 " " 안의 글자만 바꾸세요)
+   - 줄바꿈은 <br> 을 쓰면 돼요.
+   - 다 고치고 저장 → Netlify에 파일 끌어다 놓기
+   ========================================================== */
+window.EDIT = {
+  // 맨 위 첫 화면
+  dateLine: "12월 22일(화) 저녁 8시",
+  heroLine: "오기만 하면 치킨 피자 떡볶이 술이 모두 무제한!",
+
+  // 1부 · 2부 소개
+  part1Title: "우리, 친해지자!",
+  part1Text: "이름•나이•직업은 비밀.<br>재밌는 컨텐츠와 대화로 서로를 알아가는 시간이에요.",
+  part2Title: "우리, 더 알아가보자!",
+  part2Text: "쉿! 가장 설레는 시간이에요.",
+
+  // 언제, 어디서, 누구와
+  endTime: "1부(본파티) 저녁 11시 종료 · 2부(애프터파티) 오전 1시 종료",
+  place: "사당역 5분 거리",
+  placeNote: "자세한 위치는 승인 안내 때 함께 보내드려요",
+  who: "20대",
+  capacity: "정원 100명",
+
+  // 티켓 가격
+  standardLabel: "스탠다드(얼리버드가)",
+  standardPrice: "35,000원",
+  standardText: "본파티만 참여해요.",
+  premiumLabel: "프리미엄(얼리버드가)",
+  premiumPrice: "45,000원",
+  premiumText: "애프터파티까지 참여해요.",
+  womenNote: "여성은 스탠다드 가격 35,000원!",   // 필요 없으면 "" 로 비우기
+
+  // 할인
+  earlyTitle: "얼리버드",
+  earlyWhen: "~12월 16일 신청",
+  earlyAmount: "10,000원 할인",                 // 할인 끝났으면 earlyTitle을 "" 로 비우면 칸이 사라져요
+  pairTitle: "동반할인",
+  pairWhen: "함께 신청하면",
+  pairAmount: "1,000원 할인",
+
+  // 신청 · 입금
+  tallyUrl: "https://tally.so/r/peOx9q",
+  bank: "토스뱅크 1002-7380-9113",
+  holder: "허은",
+  applyNote: "승인되지 않으면 신청서에 적어주신 계좌로 전액 환불해드려요. 선착순이 아니라 성비와 전체 분위기를 맞춰 선발해요.",
+  instagram: "mumzzia",
+
+  // 자주 묻는 질문  ["질문", "답변"],  ← 줄 하나가 질문 하나예요
+  faqs: [
+    ["어떤 분위기인가요?", "진심으로 만나고 싶은 분들을 위한 자리예요. 내향적인 사람도 쉽게 어울릴 수 있도록 부담스럽지 않은 콘텐츠들과 함께 하며 편하게 대화하고, 자연스러운 설렘을 느낄 수 있는 분위기예요.<br><br>춤추거나 클럽 노래 나오는 분위기는 절대 아니에요!<br>제가 이런 가벼운 분위기를 정말 싫어하거든요."],
+    ["왜 1부엔 이름, 나이, 직업을 안 알려주나요?", "서로에게 온전히 집중하기 위해 1부엔 이름, 나이, 직업을 모른 채로 오로지 재밌는 컨텐츠와 대화만으로 알아가고, 2부 애프터 파티에서 더 가까워져요."],
+    ["할인은 어떻게 받나요?", "12월 16일까지 신청하면 얼리버드로 10,000원, 함께 신청하면 동반할인으로 1,000원 할인돼요.<br>여성분은 스탠다드 가격으로 프리미엄(애프터파티까지) 참여가 가능해요!<br>할인된 금액으로 입금해 주세요!"],
+    ["왜 입금을 먼저 하나요?", "입금까지 마친 분들만 심사해서 노쇼를 줄이고, 승인 안내를 빠르게 드리기 위해서예요.<br>승인되지 않으면 전액 환불해드려요."],
+    ["선착순인가요?", "아니요. 성비와 전체 분위기를 맞춰서 선발해요.<br>그래도 일찍 신청할수록 자리가 여유 있어요."],
+    ["승인 결과는 어떻게 알려주나요?", "신청서에 적어주신 인스타그램 아이디로 DM을 보내드려요.<br>아이디를 정확히 적어주시고, 메시지 요청함도 확인해 주세요."],
+    ["혼자 가도 되나요?", "물론이죠! 저희 파티에 준비된 프로그램으로 금방 모든 어색함이 사라질 거예요.<br>대문자 I인 제가 직접 기획했거든요 :)"],
+    ["승인 후에 못 가게 되면 환불되나요?", "12월 16일까지 기재하신 환불 계좌로 전액환불 가능하며 이후엔 어려워요."],
+    ["드레스코드가 있나요?", "오늘은 더 근사하게!<br>정해진 건 없지만 특별한 날, 더 근사하게 입으면 더 재밌는 파티가 될 거예요."],
+    ["입장 제한이 있나요?", "20대만 신청 받고 있어요.<br>당신의 20대 기록에 저희 파티도 기록될 수 있기를..!"]
+  ]
+};
+/* ===================== 여기까지 ===================== */
+</script>
+
+
+<style>
+.hero{min-height:92vh;display:grid;align-items:center;padding:40px 20px 56px;background:radial-gradient(120% 80% at 70% 20%,#155a40 0,var(--bg) 55%,var(--deep) 100%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;width:100%}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--gold);color:#1a1206;font-weight:900;border-radius:999px;padding:6px 14px;font-size:14px}
+.hero h1{font-size:clamp(48px,9vw,92px);margin:18px 0 6px;color:#fff}
+.hero h1 span{color:var(--red)}
+.hero .en{font-size:15px;color:var(--gold);font-weight:700}
+.hero .meta{margin:22px 0 28px;font-size:18px;color:var(--soft)}
+.hero .meta b{color:#fff}
+.hero svg{width:100%;height:auto;max-height:520px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero svg{max-height:300px;order:-1}}
+.tw{animation:tw 2.4s ease-in-out infinite}.tw:nth-child(2n){animation-delay:.8s}.tw:nth-child(3n){animation-delay:1.6s}
+@keyframes tw{50%{opacity:.25}}
+.sway{transform-origin:50% 0;animation:sw 4s ease-in-out infinite}
+@keyframes sw{50%{transform:rotate(4deg)}}
+</style>
+<header class="hero">
+  <div class="w">
+    <div>
+      <span class="badge" id="dday">12월 22일 화요일</span>
+      <h1>멈지<span>’s</span><br>크리스마스 파티</h1>
+      <div class="en">MERRY CHRISTMAS · 크리스마스 솔로파티</div>
+      <p class="meta"><b data-e="dateLine"></b><br><span data-e="heroLine"></span></p>
+      <a class="btn" href="#apply">신청하러 가기</a>
+    </div>
+    <svg viewBox="0 0 400 420" role="img" aria-label="물음표가 적힌 크리스마스 오너먼트들">
+      <g fill="#f2c14e"><circle class="tw" cx="30" cy="60" r="3"/><circle class="tw" cx="370" cy="40" r="2.5"/><circle class="tw" cx="340" cy="300" r="3"/><circle class="tw" cx="60" cy="330" r="2"/><circle class="tw" cx="210" cy="20" r="2"/><circle class="tw" cx="390" cy="180" r="2"/></g>
+      <path d="M0 18 Q200 70 400 18" fill="none" stroke="#2f7a55" stroke-width="10" stroke-linecap="round"/>
+      <g class="sway">
+        <line x1="90" y1="34" x2="90" y2="150" stroke="#c9dccf" stroke-width="2"/>
+        <rect x="80" y="140" width="20" height="14" rx="3" fill="#f2c14e"/>
+        <circle cx="90" cy="210" r="58" fill="#e0283f"/><path d="M40 190 Q90 175 140 190" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none"/>
+        <text x="90" y="232" text-anchor="middle" font-family="Black Han Sans" font-size="60" fill="#fff">?</text>
+      </g>
+      <g class="sway" style="animation-delay:-1.3s">
+        <line x1="215" y1="46" x2="215" y2="96" stroke="#c9dccf" stroke-width="2"/>
+        <rect x="205" y="88" width="20" height="14" rx="3" fill="#f2c14e"/>
+        <circle cx="215" cy="150" r="50" fill="#f2c14e"/><path d="M170 140 Q215 126 260 140" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none"/>
+        <text x="215" y="170" text-anchor="middle" font-family="Black Han Sans" font-size="52" fill="#0d3426">?</text>
+      </g>
+      <g class="sway" style="animation-delay:-2.4s">
+        <line x1="318" y1="38" x2="318" y2="196" stroke="#c9dccf" stroke-width="2"/>
+        <rect x="308" y="188" width="20" height="14" rx="3" fill="#f2c14e"/>
+        <circle cx="318" cy="252" r="56" fill="#fbf7ee"/><path d="M270 236 Q318 222 366 236" stroke="#e0283f" stroke-width="6" fill="none"/>
+        <text x="318" y="274" text-anchor="middle" font-family="Black Han Sans" font-size="58" fill="#e0283f">?</text>
+      </g>
+      <g transform="translate(150 300)">
+        <rect x="0" y="30" width="110" height="80" rx="6" fill="#e0283f"/><rect x="-8" y="16" width="126" height="22" rx="5" fill="#b81c31"/>
+        <rect x="47" y="16" width="16" height="94" fill="#f2c14e"/>
+        <path d="M55 16 C30 -14 10 8 55 16 C100 8 80 -14 55 16Z" fill="#f2c14e"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.band{background:var(--red);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Black Han Sans",sans-serif;font-size:22px;color:#fff}
+.band div{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="band" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.part{background:var(--deep);border-radius:20px;padding:28px}
+.part .n{font-family:"Black Han Sans",sans-serif;font-size:56px;line-height:1;color:var(--gold)}
+.part h3{font-size:22px;margin:10px 0 8px}
+.part p{margin:0;color:var(--soft)}
+.part.two{background:var(--gold);color:#1a1206}.part.two .n{color:var(--red)}.part.two p{color:#3b2c0a}
+@media(max-width:640px){.parts{grid-template-columns:1fr}}
+</style>
+<section id="how">
+  <div class="w">
+    <h2>멈지’s 솔로파티</h2>
+    <div class="parts">
+      <div class="part"><div class="n">1부</div><h3 data-e="part1Title"></h3><p data-e="part1Text"></p></div>
+      <div class="part two"><div class="n">2부</div><h3 data-e="part2Title"></h3><p data-e="part2Text"></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.info{background:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:32px;background:var(--line);border-radius:20px;overflow:hidden}
+.cell{background:var(--deep);padding:26px}
+.cell small{display:block;color:var(--gold);font-weight:700;font-size:14px;margin-bottom:6px}
+.cell b{font-size:22px;display:block;line-height:1.35}
+.cell span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="info" id="when">
+  <div class="w">
+    <h2>언제, 어디서, 누구와</h2>
+    <div class="grid">
+      <div class="cell"><small>일시</small><b>12월 22일 화요일<br>저녁 8시</b><span data-e="endTime"></span></div>
+      <div class="cell"><small>장소</small><b data-e="place"></b><span data-e="placeNote"></span></div>
+      <div class="cell"><small>대상 · 정원</small><b data-e="who"></b><span data-e="capacity"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.tk{background:var(--ink);color:#0d3426;border-radius:24px;padding:28px}
+.tk.pr{background:var(--gold);color:#1a1206}
+.tk small{font-weight:700;color:var(--red);font-size:15px}
+.tk .num{font-family:"Black Han Sans",sans-serif;font-size:clamp(44px,8vw,64px);line-height:1;margin:8px 0}
+.tk p{margin:0;color:#355a49}.tk.pr p{color:#3b2c0a}
+.disc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.d{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.d .t{flex:1}.d .t b{display:block;font-size:18px}.d .t span{color:var(--soft);font-size:15px}
+.d .p{font-weight:900;color:var(--gold);font-size:18px;white-space:nowrap}
+@media(max-width:640px){.tix,.disc{grid-template-columns:1fr}}
+</style>
+<section id="price">
+  <div class="w">
+    <h2>티켓 가격</h2>
+    <div class="tix">
+      <div class="tk"><small data-e="standardLabel"></small><div class="num" data-e="standardPrice"></div><p data-e="standardText"></p></div>
+      <div class="tk pr"><small data-e="premiumLabel"></small><div class="num" data-e="premiumPrice"></div><p><span data-e="premiumText"></span><b id="women" style="color:#e0283f;display:block" data-e="womenNote"></b></p></div>
+    </div>
+    <div class="disc">
+      <div class="d" id="early"><div class="t"><b data-e="earlyTitle"></b><span data-e="earlyWhen"></span></div><div class="p" data-e="earlyAmount"></div></div>
+      <div class="d" id="pair"><div class="t"><b data-e="pairTitle"></b><span data-e="pairWhen"></span></div><div class="p" data-e="pairAmount"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.apply{background:var(--red)}
+.apply h2{color:#fff}
+.steps{list-style:none;padding:0;margin:32px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{background:rgba(0,0,0,.18);border-radius:18px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);font-weight:900;margin-bottom:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{font-size:15px;color:#ffe3e6}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+.acct{background:#fff;color:#1a1206;border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.acct small{color:var(--red);font-weight:700}
+.acct .no{font-size:clamp(20px,4vw,26px);font-weight:900;display:block}
+.acct .copy{background:#0d3426}
+.note{margin:18px 0 28px;color:#ffe3e6;font-size:15px}
+.apply .btn.go{background:var(--gold);color:#1a1206;width:100%;font-size:19px;min-height:60px}
+</style>
+<section class="apply" id="apply">
+  <div class="w">
+    <h2>신청 방법</h2>
+    <ol class="steps">
+      <li><b>참가비 입금</b><span>아래 계좌로 티켓 금액을 먼저 보내주세요.</span></li>
+      <li><b>신청서 작성</b><span>입금자명, 환불계좌, 인스타 아이디를 꼭 적어주세요.</span></li>
+      <li><b>인스타 DM으로 승인 안내</b><span>전체 구성을 보고 승인 여부를 DM으로 알려드려요.</span></li>
+      <li><b>12월 22일, 파티</b><span>사당역 근처에서 만나요.</span></li>
+    </ol>
+    <div class="acct">
+      <div><small>입금 계좌</small><span class="no" id="acct"></span><span id="holder"></span></div>
+      <button class="btn copy" id="cp" type="button">계좌번호 복사</button>
+    </div>
+    <p class="note" data-e="applyNote"></p>
+    <a class="btn go" id="form" href="#" target="_blank" rel="noopener">신청서 작성하기</a>
+  </div>
+</section>
+
+<style>
+.faq{margin-top:32px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:22px 4px;font-size:18px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{color:var(--gold);font-family:"Black Han Sans",sans-serif;font-size:22px;line-height:1.2}
+.faq summary .t{flex:1}
+.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--gold);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 4px 24px 40px;color:var(--soft);font-size:16px}
+</style>
+<section id="faq">
+  <div class="w">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);padding:40px 20px;text-align:center;color:var(--soft);font-size:14px}
+footer a{color:var(--gold);font-weight:700}
+footer .nm{font-family:"Black Han Sans",sans-serif;font-size:28px;color:#fff;display:block;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#fff;color:#0d3426;font-weight:700;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<footer>
+  <span class="nm">멈지’s 크리스마스 파티</span>
+  문의는 인스타그램 DM으로 · <a id="ig" href="#" target="_blank" rel="noopener"></a><br>© 2026 멈지’s Party
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CONFIG = window.EDIT;
+document.querySelectorAll("[data-e]").forEach(el => { el.innerHTML = CONFIG[el.dataset.e] || ""; });
+if (!CONFIG.womenNote) document.getElementById("women").style.display = "none";
+if (!CONFIG.earlyTitle) document.getElementById("early").style.display = "none";
+if (!CONFIG.pairTitle) document.getElementById("pair").style.display = "none";
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const words = ["크리스마스 솔로파티","MERRY CHRISTMAS","멈지’s Party"];
+const line = words.map(w => `${w} &nbsp;✦&nbsp; `).join('').repeat(3);
+document.getElementById('mq').innerHTML = line + line;
+
+const t = new Date(2026, 11, 22), n = new Date(); n.setHours(0,0,0,0);
+const d = Math.round((t - n) / 864e5);
+document.getElementById('dday').textContent = d > 0 ? `D-${d} · 12월 22일 화요일` : d === 0 ? "D-DAY · 오늘 저녁 8시" : "파티가 끝났어요, 고마워요!";
+
+document.getElementById('acct').textContent = CONFIG.bank;
+document.getElementById('holder').textContent = "예금주 " + CONFIG.holder;
+
+const ig = document.getElementById('ig');
+ig.textContent = "@" + CONFIG.instagram;
+ig.href = "https://instagram.com/" + encodeURIComponent(CONFIG.instagram);
+
+document.getElementById('form').href = CONFIG.tallyUrl;
+
+const toast = m => { const el = document.getElementById('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); };
+document.getElementById('cp').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(CONFIG.bank.replace(/[^0-9-]/g, '').replace(/^-+/, '')); toast("계좌번호를 복사했어요"); }
+  catch { toast("복사가 안 돼요. 길게 눌러 복사해 주세요"); }
+});
+
+const faqs = CONFIG.faqs;
+document.getElementById('faqs').innerHTML = faqs.map(([q, a]) =>
+  `<details><summary><span class="q">Q</span><span class="t">${q}</span></summary><div class="a">${a}</div></details>`).join('');
+}
+</script>
+</body>
+</html>
