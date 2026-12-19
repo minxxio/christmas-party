@@ -22,9 +22,8 @@ section{padding:72px 20px}
 <body>
 <script>
 /* ==========================================================
-   ✏️ 여기만 고치면 돼요!  (따옴표 " " 안의 글자만 바꾸세요)
-   - 줄바꿈은 <br> 을 쓰면 돼요.
-   - 다 고치고 저장 → Netlify에 파일 끌어다 놓기
+   ✏️ 문구는 구글 시트 "멈지 홈페이지 문구 (여기서 수정)"에서 고치세요!
+   아래 값은 시트를 못 불러올 때만 쓰이는 예비값이에요.
    ========================================================== */
 window.EDIT = {
   // 맨 위 첫 화면
@@ -281,13 +280,9 @@ footer .nm{font-family:"Black Han Sans",sans-serif;font-size:28px;color:#fff;dis
 
 <script>
 {
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdKgiN9tURdgtTk6sNENnwoEY_EsLgHG5jZZHK1WEvn3KVdA0GSWVZooWVQxTd8fOBTmuZ7rapF2k6/pub?output=csv";
+const LABELS = {"첫화면 날짜": "dateLine", "첫화면 한 줄": "heroLine", "1부 제목": "part1Title", "1부 설명": "part1Text", "2부 제목": "part2Title", "2부 설명": "part2Text", "종료 시간": "endTime", "장소": "place", "장소 설명": "placeNote", "대상": "who", "정원": "capacity", "티켓1 이름": "standardLabel", "티켓1 가격": "standardPrice", "티켓1 설명": "standardText", "티켓2 이름": "premiumLabel", "티켓2 가격": "premiumPrice", "티켓2 설명": "premiumText", "티켓2 강조 문구": "womenNote", "할인1 이름": "earlyTitle", "할인1 기간": "earlyWhen", "할인1 금액": "earlyAmount", "할인2 이름": "pairTitle", "할인2 기간": "pairWhen", "할인2 금액": "pairAmount", "신청서 링크": "tallyUrl", "입금 계좌": "bank", "예금주": "holder", "신청 안내 문구": "applyNote", "인스타 아이디": "instagram"};
 const CONFIG = window.EDIT;
-document.querySelectorAll("[data-e]").forEach(el => { el.innerHTML = CONFIG[el.dataset.e] || ""; });
-if (!CONFIG.womenNote) document.getElementById("women").style.display = "none";
-if (!CONFIG.earlyTitle) document.getElementById("early").style.display = "none";
-if (!CONFIG.pairTitle) document.getElementById("pair").style.display = "none";
-
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const words = ["크리스마스 솔로파티","MERRY CHRISTMAS","멈지’s Party"];
 const line = words.map(w => `${w} &nbsp;✦&nbsp; `).join('').repeat(3);
@@ -297,14 +292,19 @@ const t = new Date(2026, 11, 22), n = new Date(); n.setHours(0,0,0,0);
 const d = Math.round((t - n) / 864e5);
 document.getElementById('dday').textContent = d > 0 ? `D-${d} · 12월 22일 화요일` : d === 0 ? "D-DAY · 오늘 저녁 8시" : "파티가 끝났어요, 고마워요!";
 
-document.getElementById('acct').textContent = CONFIG.bank;
-document.getElementById('holder').textContent = "예금주 " + CONFIG.holder;
-
-const ig = document.getElementById('ig');
-ig.textContent = "@" + CONFIG.instagram;
-ig.href = "https://instagram.com/" + encodeURIComponent(CONFIG.instagram);
-
-document.getElementById('form').href = CONFIG.tallyUrl;
+const show = (id, on) => { document.getElementById(id).style.display = on ? "" : "none"; };
+function render() {
+  document.querySelectorAll("[data-e]").forEach(el => { el.innerHTML = CONFIG[el.dataset.e] || ""; });
+  show("women", CONFIG.womenNote); show("early", CONFIG.earlyTitle); show("pair", CONFIG.pairTitle);
+  document.getElementById('acct').textContent = CONFIG.bank;
+  document.getElementById('holder').textContent = CONFIG.holder ? "예금주 " + CONFIG.holder : "";
+  const ig = document.getElementById('ig');
+  ig.textContent = "@" + CONFIG.instagram;
+  ig.href = "https://instagram.com/" + encodeURIComponent(CONFIG.instagram);
+  document.getElementById('form').href = CONFIG.tallyUrl;
+  document.getElementById('faqs').innerHTML = CONFIG.faqs.map(([q, a]) =>
+    `<details><summary><span class="q">Q</span><span class="t">${q}</span></summary><div class="a">${a}</div></details>`).join('');
+}
 
 const toast = m => { const el = document.getElementById('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); };
 document.getElementById('cp').addEventListener('click', async () => {
@@ -312,9 +312,31 @@ document.getElementById('cp').addEventListener('click', async () => {
   catch { toast("복사가 안 돼요. 길게 눌러 복사해 주세요"); }
 });
 
-const faqs = CONFIG.faqs;
-document.getElementById('faqs').innerHTML = faqs.map(([q, a]) =>
-  `<details><summary><span class="q">Q</span><span class="t">${q}</span></summary><div class="a">${a}</div></details>`).join('');
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ""; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== '\r') cell += c;
+  }
+  row.push(cell); rows.push(row); return rows;
+}
+const br = v => (v || "").trim().replace(/\n/g, "<br>");
+
+render();
+fetch(SHEET_CSV, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+  const faqs = [];
+  parseCSV(text).slice(1).forEach(([label, value, answer]) => {
+    label = (label || "").trim();
+    if (label === "질문") { if ((value || "").trim()) faqs.push([br(value), br(answer)]); }
+    else if (LABELS[label]) CONFIG[LABELS[label]] = br(value);
+  });
+  if (faqs.length) CONFIG.faqs = faqs;
+  render();
+}).catch(() => {});
 }
 </script>
 </body>
